@@ -6,7 +6,7 @@ It fuses (i) the T-loop of shifted slice adds for a batch of velocities, (ii) th
 5x5 non-maximum-suppression top-k peak finder, so the per-trial python/numpy overhead disappears.
 Also provides a bilinear (sub-pixel) shifting mode used by arm3.
 usage: import vec_stack as V; F.search_grid = V.search_grid   # drop-in replacement"""
-import os, subprocess, ctypes, numpy as np
+import os, sys, subprocess, ctypes, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__)); SCR = os.path.join(os.path.dirname(HERE), 'scratch')
 SRC = r'''
@@ -68,16 +68,20 @@ def lib():
     with _lk:
         if _lib is None:
             os.makedirs(SCR, exist_ok=True)
-            c, so = os.path.join(SCR, 'vec_stack.c'), os.path.join(SCR, 'libvec_stack.dylib')
+            dar = sys.platform == 'darwin'
+            c, so = os.path.join(SCR, 'vec_stack.c'), os.path.join(SCR, 'libvec_stack.dylib' if dar else 'libvec_stack.so')
             tmp = so + '.%d.tmp' % os.getpid()
             open(c, 'w').write(SRC)
-            subprocess.check_call(['clang', '-O3', '-ffp-contract=off', '-dynamiclib', '-o', tmp, c])
+            # strict IEEE on both hosts: no -ffast-math, no FMA contraction (Linux/boat: gcc -shared -fPIC)
+            cmd = (['clang', '-O3', '-ffp-contract=off', '-dynamiclib'] if dar else
+                   [os.environ.get('VEC_CC', 'gcc'), '-O3', '-ffp-contract=off', '-fno-fast-math', '-shared', '-fPIC'])
+            subprocess.check_call(cmd + ['-o', tmp, c, '-lm'])
             os.replace(tmp, so)
             _lib = ctypes.CDLL(so)
     return _lib
 f32p, i32p = ctypes.POINTER(ctypes.c_float), ctypes.POINTER(ctypes.c_int)
 P_ = lambda a, t: a.ctypes.data_as(t)
-NTHREADS = max(1, (os.cpu_count() or 8) - 4)
+NTHREADS = int(os.environ.get('VEC_THREADS', 0)) or max(1, (os.cpu_count() or 8) - 4)
 
 def _offsets(cube, vels, bil):
     dt = (cube.t - cube.tref)[None, :]
@@ -110,12 +114,16 @@ def _post_filter(cube, N, D, C):
     Nf = ndimage.gaussian_filter(N, (0, s, s)); Df = ndimage.gaussian_filter(D, (0, s / np.sqrt(2), s / np.sqrt(2)))
     return Nf.astype(np.float32), Df.astype(np.float32), C
 
+def _post(cube, bil):
+    """EXP02: post-stack filter decoupled from bilinear shifting. Default (exp01 behaviour) = bilinear implies post-filter."""
+    return bool(getattr(cube, 'post_filter', bil)) and getattr(cube, 'psf_sigma', 0) > 0
+
 def sn_maps(cube, vels):
     """Full S/N maps (n,H,W) for the given velocities (used for parity tests / feature extraction)."""
     bil = getattr(cube, 'bilinear', False)
     ix, iy, fx, fy = _offsets(cube, np.asarray(vels, float).reshape(-1, 2), bil)
     N, D, C = maps_chunk(cube, ix, iy, fx, fy, bil)
-    if bil: N, D, C = _post_filter(cube, N, D, C)
+    if _post(cube, bil): N, D, C = _post_filter(cube, N, D, C)
     s = np.where(D > 0, N / np.sqrt(np.maximum(D, np.float32(1e-30))), np.float32(0)).astype(np.float32)
     s[C < np.float32(0.6 * cube.T)] = 0
     return s
@@ -131,7 +139,7 @@ def search_grid(cube, vels, topk=6, norm=None, sample_every=25, nthreads=None):
     def work(ci):
         a = starts[ci]; b = min(n, a + CH)
         N, D, C = maps_chunk(cube, ix[a:b], iy[a:b], fx[a:b], fy[a:b], bil)
-        if bil: N, D, C = _post_filter(cube, N, D, C)
+        if _post(cube, bil): N, D, C = _post_filter(cube, N, D, C)
         k = np.ascontiguousarray(keep[a:b]); out[ci] = _peaks_chunk(cube, N, D, C, topk, k, maps)
     with ThreadPoolExecutor(nthreads or NTHREADS) as ex: list(ex.map(work, range(len(starts))))
     Sv = np.concatenate([o[0] for o in out]) if out else np.zeros((0, topk), np.float32)

@@ -1,0 +1,40 @@
+{
+ "host": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+ "machine": "x86_64",
+ "cc_flags": "gcc -O3 -ffp-contract=off -fno-fast-math -shared -fPIC",
+ "nthreads": 8,
+ "parity": [
+  {
+   "tile": "cal_crowded_cas_s18",
+   "n_vel": 50,
+   "max_abs_diff": 0.0,
+   "finite_pattern_equal": true
+  },
+  {
+   "tile": "pc_tno2_s19",
+   "n_vel": 50,
+   "max_abs_diff": 0.0,
+   "finite_pattern_equal": true
+  }
+ ],
+ "aa": {
+  "arm0_baseline": {
+   "identical": true,
+   "n_dets": 1402
+  },
+  "arm3_subpixel_psf": {
+   "identical": true,
+   "n_dets": 175
+  }
+ },
+ "timing": {
+  "starsub+pre_cal_crowded": 42.9,
+  "blind_arm0_baseline_0": 23.5,
+  "blind_arm0_baseline_1": 17.7,
+  "blind_arm3_subpixel_psf_0": 6.7,
+  "blind_arm3_subpixel_psf_1": 7.5,
+  "preprocess_only": 3.5,
+  "perm_blind": 3.7
+ },
+ "pass": true
+}
