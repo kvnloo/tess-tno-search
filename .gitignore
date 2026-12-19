@@ -21,3 +21,4 @@ refs/han2026b.txt
 # local machine only
 results/daily_prompt.err
 results/scan_daily.log
+scratch/

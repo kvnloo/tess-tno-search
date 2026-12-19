@@ -1,0 +1,417 @@
+{
+ "exp": "exp02",
+ "created_utc": "2026-12-16T06:22:38Z",
+ "host": "boat.dev large (linux x86_64)",
+ "cube_recipe": "stream_cut.fetch(sector, ra, dec, ny=80, nx=120) 3-h bins; Gaia DR3 G<20 (starmodel.query_gaia); bright_star_mask Tmag<8",
+ "usable_deg2_def": "proj_plane_pixel_area(wcs) * (~star_mask).sum()",
+ "tiles": [
+  {
+   "tile_id": "train_crowded_cyg_s14",
+   "split": "train",
+   "field_type": "crowded",
+   "sector": 14,
+   "camera": 1,
+   "ccd": 1,
+   "ra": 304.9994545662375,
+   "dec": 40.00212240788977,
+   "req_ra": 305.0,
+   "req_dec": 40.0,
+   "gal_b_deg": 2.074,
+   "usable_deg2": 0.29369,
+   "shape": [
+    121,
+    80,
+    120
+   ],
+   "n_gaia": 11385,
+   "theta0": 1.175091987453752,
+   "rate50": 3.4630385553980694,
+   "tref": 1696.7848892211914,
+   "sha256": "45e2a3829937b67aecd259e1bb545bc4792cc2825cec2aedd30aa11aba13a696",
+   "tno2": null
+  },
+  {
+   "tile_id": "train_sparse_s003",
+   "split": "train",
+   "field_type": "sparse",
+   "sector": 3,
+   "camera": 1,
+   "ccd": 3,
+   "ra": 18.463014711849045,
+   "dec": 0.2582250247846367,
+   "req_ra": 18.4646,
+   "req_dec": 0.2577,
+   "gal_b_deg": -62.088,
+   "usable_deg2": 0.29347,
+   "shape": [
+    188,
+    80,
+    120
+   ],
+   "n_gaia": 664,
+   "theta0": 0.5103352601203406,
+   "rate50": 3.502566316550316,
+   "tref": 1395.7247778572341,
+   "sha256": "efdb0e0dbb8a2508d4d71de2e9797767114dfec502cae8f3e3563e4abcb43ee2",
+   "tno2": null
+  },
+  {
+   "tile_id": "cal_crowded_cas_s18",
+   "split": "cal",
+   "field_type": "crowded",
+   "sector": 18,
+   "camera": 2,
+   "ccd": 2,
+   "ra": 19.99887383346996,
+   "dec": 60.00245391956651,
+   "req_ra": 20.0,
+   "req_dec": 60.0,
+   "gal_b_deg": -2.671,
+   "usable_deg2": 0.32102,
+   "shape": [
+    185,
+    80,
+    120
+   ],
+   "n_gaia": 18739,
+   "theta0": 0.7139319263212633,
+   "rate50": 3.415515622370099,
+   "tref": 1802.8582657513857,
+   "sha256": "74b27c197581a9a19300eb44c3b74fcd01cb114e69836ed85e62da847ceec83f",
+   "tno2": null
+  },
+  {
+   "tile_id": "cal_sparse_s042",
+   "split": "cal",
+   "field_type": "sparse",
+   "sector": 42,
+   "camera": 3,
+   "ccd": 3,
+   "ra": 30.79012470628341,
+   "dec": 12.509882424603394,
+   "req_ra": 30.7893,
+   "req_dec": 12.5124,
+   "gal_b_deg": -46.71,
+   "usable_deg2": 0.30836,
+   "shape": [
+    166,
+    80,
+    120
+   ],
+   "n_gaia": 830,
+   "theta0": 89.92815562652989,
+   "rate50": 2.0925231040455627,
+   "tref": 2460.3069263237016,
+   "sha256": "c9cc947f89419b826b84bf9a7be10bdfec51b5d64f167ef7f55d42c112406fc6",
+   "tno2": null
+  },
+  {
+   "tile_id": "test_crowded_chaos_s19",
+   "split": "test",
+   "field_type": "crowded",
+   "sector": 19,
+   "camera": 1,
+   "ccd": 4,
+   "ra": 84.84792027509971,
+   "dec": 30.569078746582555,
+   "req_ra": 84.84946,
+   "req_dec": 30.56691,
+   "gal_b_deg": -0.289,
+   "usable_deg2": 0.27389,
+   "shape": [
+    189,
+    80,
+    120
+   ],
+   "n_gaia": 7944,
+   "theta0": 179.1811425076996,
+   "rate50": 3.567783042251364,
+   "tref": 1828.6360270182292,
+   "sha256": "78e73efef17e601b7cf72e620b921a811b6c3aad52f4472213e35fbfea848829",
+   "tno2": null
+  },
+  {
+   "tile_id": "test_sparse_s045",
+   "split": "test",
+   "field_type": "sparse",
+   "sector": 45,
+   "camera": 3,
+   "ccd": 2,
+   "ra": 135.4629973461267,
+   "dec": 16.91217565690221,
+   "req_ra": 135.4646,
+   "req_dec": 16.9129,
+   "gal_b_deg": 36.26,
+   "usable_deg2": 0.31925,
+   "shape": [
+    179,
+    80,
+    120
+   ],
+   "n_gaia": 1184,
+   "theta0": -89.99413403619789,
+   "rate50": 0.9063682840533185,
+   "tref": 2538.3625573957493,
+   "sha256": "9de46ccf26b81fadb13bfc008eec039cb4e8c1b6cd90eddbc4280b86628a8603",
+   "tno2": null
+  },
+  {
+   "tile_id": "pc_tno2_s19",
+   "split": "posctrl",
+   "field_type": "tno2",
+   "sector": 19,
+   "camera": 1,
+   "ccd": 4,
+   "ra": 78.6645997218559,
+   "dec": 38.93694483611882,
+   "req_ra": 78.66433,
+   "req_dec": 38.937002,
+   "gal_b_deg": 0.163,
+   "usable_deg2": 0.33032,
+   "shape": [
+    189,
+    80,
+    120
+   ],
+   "n_gaia": 13347,
+   "theta0": 179.97775243123723,
+   "rate50": 3.410873880560455,
+   "tref": 1828.6360270182292,
+   "sha256": "8412ccb87516909403d6511fb9b912e5931acb570b2ed381ec543d80a8dd6f02",
+   "tno2": {
+    "x0": 109,
+    "y0": 36,
+    "vx": -2.64,
+    "vy": 0.04
+   }
+  },
+  {
+   "tile_id": "pc_tno2_s59",
+   "split": "posctrl",
+   "field_type": "tno2",
+   "sector": 59,
+   "camera": 1,
+   "ccd": 4,
+   "ra": 82.08954796661567,
+   "dec": 38.87116906891448,
+   "req_ra": 82.090553,
+   "req_dec": 38.870447,
+   "gal_b_deg": 2.318,
+   "usable_deg2": 0.29459,
+   "shape": [
+    201,
+    80,
+    120
+   ],
+   "n_gaia": 11196,
+   "theta0": 178.9656410356402,
+   "rate50": 3.4590500570885143,
+   "tref": 2923.5005754884082,
+   "sha256": "e540c01149d0089bf1d3b968b87a0eb24c424eab75c328ae4978da992f3fbe93",
+   "tno2": {
+    "x0": 60,
+    "y0": 39,
+    "vx": -2.72,
+    "vy": -0.04
+   }
+  },
+  {
+   "tile_id": "pc_tno2_s73",
+   "split": "posctrl",
+   "field_type": "tno2",
+   "sector": 73,
+   "camera": 1,
+   "ccd": 3,
+   "ra": 82.9279282198713,
+   "dec": 38.82053619878396,
+   "req_ra": 82.927795,
+   "req_dec": 38.820363,
+   "gal_b_deg": 2.836,
+   "usable_deg2": 0.32601,
+   "shape": [
+    156,
+    80,
+    120
+   ],
+   "n_gaia": 12163,
+   "theta0": 179.32895793476388,
+   "rate50": 3.4259109958347347,
+   "tref": 3299.235350001262,
+   "sha256": "2b3542025d988cce1ba0438a11af18427e0317ad3b66b99e8766f60c967957bc",
+   "tno2": {
+    "x0": 59,
+    "y0": 40,
+    "vx": -2.72,
+    "vy": -0.08
+   }
+  }
+ ],
+ "cross_split_separations_deg": [
+  [
+   "cal_crowded_cas_s18",
+   "train_crowded_cyg_s14",
+   49.017
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "train_sparse_s003",
+   59.756
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "test_crowded_chaos_s19",
+   51.435
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "test_sparse_s045",
+   87.348
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "pc_tno2_s19",
+   41.711
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "pc_tno2_s59",
+   43.473
+  ],
+  [
+   "cal_crowded_cas_s18",
+   "pc_tno2_s73",
+   43.931
+  ],
+  [
+   "cal_sparse_s042",
+   "train_crowded_cyg_s14",
+   78.806
+  ],
+  [
+   "cal_sparse_s042",
+   "train_sparse_s003",
+   17.308
+  ],
+  [
+   "cal_sparse_s042",
+   "test_crowded_chaos_s19",
+   52.875
+  ],
+  [
+   "cal_sparse_s042",
+   "test_sparse_s045",
+   99.996
+  ],
+  [
+   "cal_sparse_s042",
+   "pc_tno2_s19",
+   49.798
+  ],
+  [
+   "cal_sparse_s042",
+   "pc_tno2_s59",
+   52.326
+  ],
+  [
+   "cal_sparse_s042",
+   "pc_tno2_s73",
+   52.942
+  ],
+  [
+   "test_crowded_chaos_s19",
+   "train_crowded_cyg_s14",
+   100.207
+  ],
+  [
+   "test_crowded_chaos_s19",
+   "train_sparse_s003",
+   69.684
+  ],
+  [
+   "test_sparse_s045",
+   "train_crowded_cyg_s14",
+   122.256
+  ],
+  [
+   "test_sparse_s045",
+   "train_sparse_s003",
+   115.661
+  ],
+  [
+   "pc_tno2_s19",
+   "train_crowded_cyg_s14",
+   90.424
+  ],
+  [
+   "pc_tno2_s19",
+   "train_sparse_s003",
+   67.084
+  ],
+  [
+   "pc_tno2_s19",
+   "test_crowded_chaos_s19",
+   9.783
+  ],
+  [
+   "pc_tno2_s19",
+   "test_sparse_s045",
+   53.819
+  ],
+  [
+   "pc_tno2_s59",
+   "train_crowded_cyg_s14",
+   91.914
+  ],
+  [
+   "pc_tno2_s59",
+   "train_sparse_s003",
+   69.594
+  ],
+  [
+   "pc_tno2_s59",
+   "test_crowded_chaos_s19",
+   8.605
+  ],
+  [
+   "pc_tno2_s59",
+   "test_sparse_s045",
+   51.174
+  ],
+  [
+   "pc_tno2_s73",
+   "train_crowded_cyg_s14",
+   92.295
+  ],
+  [
+   "pc_tno2_s73",
+   "train_sparse_s003",
+   70.204
+  ],
+  [
+   "pc_tno2_s73",
+   "test_crowded_chaos_s19",
+   8.4
+  ],
+  [
+   "pc_tno2_s73",
+   "test_sparse_s045",
+   50.522
+  ]
+ ],
+ "checks": {
+  "min_cross_split_sep_deg": 8.4,
+  "cross_split_sep_ok": true,
+  "b_ok": {
+   "train_crowded_cyg_s14": true,
+   "train_sparse_s003": true,
+   "cal_crowded_cas_s18": true,
+   "cal_sparse_s042": true,
+   "test_crowded_chaos_s19": true,
+   "test_sparse_s045": true,
+   "pc_tno2_s19": true,
+   "pc_tno2_s59": true,
+   "pc_tno2_s73": true
+  },
+  "all_b_ok": true
+ }
+}

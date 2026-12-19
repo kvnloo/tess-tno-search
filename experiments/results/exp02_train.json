@@ -1,0 +1,56 @@
+{
+ "cfg": {
+  "R_train": 24,
+  "K_train": 6,
+  "R_cal_pos": 16,
+  "K_cal": 4,
+  "R_local": 48,
+  "R_e2e": 24,
+  "R_eprf": 12,
+  "K_test": 4,
+  "alpha_raw": 10.0,
+  "alpha_seg": 2.0,
+  "pool_sn": 5.0,
+  "seeds": {
+   "train": 11,
+   "cal": 22,
+   "test": 33
+  },
+  "perm_seed0": 1000
+ },
+ "n_pos": 188,
+ "n_neg": 3401,
+ "per_tile": {
+  "train_crowded_cyg_s14": {
+   "n_pos": 32,
+   "n_neg": 112,
+   "n_inj": 168
+  },
+  "train_sparse_s003": {
+   "n_pos": 156,
+   "n_neg": 3289,
+   "n_inj": 168
+  }
+ },
+ "features": [
+  "sn",
+  "seg_chi2",
+  "min_seg_z",
+  "max_seg_share",
+  "rel_slope",
+  "offtrack_ratio",
+  "log_star_dist"
+ ],
+ "models": [
+  "logreg",
+  "hgb",
+  "leak_velocity",
+  "leak_position"
+ ],
+ "train_auc": {
+  "logreg": 0.9999640281018725,
+  "hgb": 1.0,
+  "leak_velocity": 0.9793583864570495,
+  "leak_position": 0.9787632861423736
+ }
+}

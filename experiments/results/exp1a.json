@@ -1,0 +1,23 @@
+{
+ "parity_n_vel": 50,
+ "max_abs_diff": 0.0,
+ "max_rel_diff": 0.0,
+ "pipeline_identical": true,
+ "times_s": {
+  "stock": [
+   40.049,
+   42.395,
+   43.252
+  ],
+  "vec": [
+   2.209,
+   2.397,
+   2.219
+  ]
+ },
+ "stock_mean": 41.898666666666664,
+ "vec_mean": 2.275,
+ "speedup": 18.416996336996338,
+ "nthreads": 14,
+ "host": "Apple M5 Max"
+}
